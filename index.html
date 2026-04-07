@@ -641,7 +641,7 @@
 
     .footer-brand img {
       height: 40px;
-      filter: brightness(10);
+      filter: brightness(0) invert(1);
       margin-bottom: 0.75rem;
     }
 
@@ -748,7 +748,6 @@
 <section class="hero">
   <div class="hero-inner">
     <div class="hero-badge">Founded in 1948 · Zurich, Switzerland</div>
-    <img src="logo.avif" alt="SUJS Logo" />
     <h1>Swiss Union of Jewish Students</h1>
     <p>The umbrella organization representing Jewish students and young adults (18–35) across all of Switzerland.</p>
     <div class="hero-buttons">
@@ -790,12 +789,6 @@
         <p>The Swiss Union of Jewish Students (SUJS) is the umbrella organization representing Jewish students and young adults aged 18 to 35 across all of Switzerland.</p>
         <p>Founded in 1948 and based in Zurich, SUJS is a member of the European Union of Jewish Students (EUJS) and the World Union of Jewish Students (WUJS), connecting us to an international network of Jewish students.</p>
         <p>We create spaces for encounter, dialogue, and engagement for Swiss Jewish youth, both locally and internationally.</p>
-        <div class="about-badges">
-          <span class="badge">EUJS Member</span>
-          <span class="badge">WUJS Member</span>
-          <span class="badge">Based in Zurich</span>
-          <span class="badge">All of Switzerland</span>
-        </div>
       </div>
       <div class="about-visual">
         <img src="logo.avif" alt="SUJS" />
@@ -869,29 +862,29 @@
     <div class="activities-grid">
       <div class="activity-card">
         <div class="activity-header">
-          <div class="icon">🌐</div>
-          <h3>Networking</h3>
-        </div>
-        <div class="activity-body">
-          <p>Annual networking events connecting students with professionals from economic and political spheres.</p>
-        </div>
-      </div>
-      <div class="activity-card">
-        <div class="activity-header">
           <div class="icon">✡️</div>
-          <h3>Shabbaton</h3>
+          <h3>Shabbaton &amp; Social Events</h3>
         </div>
         <div class="activity-body">
-          <p>Organizing Shabbatons in major cities: Basel, Bern, Lausanne, Zurich and others.</p>
+          <p>We organize Shabbatons and social gatherings across Switzerland, in collaboration with Jewish student unions from neighboring countries.</p>
         </div>
       </div>
       <div class="activity-card">
         <div class="activity-header">
           <div class="icon">✈️</div>
-          <h3>International Events</h3>
+          <h3>International Travel</h3>
         </div>
         <div class="activity-body">
-          <p>Participation in EUJS and WUJS events, representing Swiss Jewish youth on the international stage.</p>
+          <p>Cultural trips, summer camps and international exchanges — including EUJS and WUJS events, and many other destinations.</p>
+        </div>
+      </div>
+      <div class="activity-card">
+        <div class="activity-header">
+          <div class="icon">🏛️</div>
+          <h3>Political Empowerment</h3>
+        </div>
+        <div class="activity-body">
+          <p>Events and training to engage and empower Swiss Jewish youth in politics, advocacy, and communal leadership.</p>
         </div>
       </div>
     </div>
@@ -915,15 +908,15 @@
         </div>
         <div class="bank-field">
           <div class="bank-label">IBAN</div>
-          <div class="bank-value placeholder">To be completed</div>
+          <div class="bank-value">CH55 0070 0114 9040 1368 3</div>
         </div>
         <div class="bank-field">
           <div class="bank-label">BIC / SWIFT</div>
-          <div class="bank-value placeholder">To be completed</div>
+          <div class="bank-value">ZKBKCHZZ80A</div>
         </div>
         <div class="bank-field">
           <div class="bank-label">Bank</div>
-          <div class="bank-value placeholder">To be completed</div>
+          <div class="bank-value">Zürcher Kantonalbank (ZKB)</div>
         </div>
         <div class="bank-field">
           <div class="bank-label">Note / Message</div>
@@ -931,17 +924,9 @@
         </div>
       </div>
       <div class="support-card" style="text-align:center;">
-        <h3>📱 Mobile payment</h3>
-        <p style="font-size:0.88rem; color:var(--gray); margin-bottom:1.5rem;">Scan the QR code to make a quick transfer.</p>
-        <div class="qr-placeholder" style="margin:0 auto 1.25rem;">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-            <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
-            <rect x="3" y="14" width="7" height="7" rx="1"/>
-            <path d="M14 14h2v2h-2zM18 14h3v3h-3zM14 18h3v3h-3z"/>
-          </svg>
-          QR code to be added
-        </div>
-        <p style="font-size:0.8rem; color:#bbb;">The payment QR code will be added soon.</p>
+        <h3>📷 Payment QR Code</h3>
+        <p style="font-size:0.88rem; color:var(--gray); margin-bottom:1.5rem;">Use this QR code with your Swiss banking app.</p>
+        <img src="qr.png" alt="Payment QR code" style="width:100%; max-width:200px; display:block; margin:0 auto; border-radius:8px;" />
       </div>
     </div>
   </div>
@@ -1031,9 +1016,9 @@
       <div class="footer-links">
         <h4>Affiliations</h4>
         <ul>
-          <li><a href="#">EUJS – European Union of Jewish Students</a></li>
-          <li><a href="#">WUJS – World Union of Jewish Students</a></li>
-          <li><a href="#">SIG / FSCI</a></li>
+          <li><a href="https://www.eujs.org" target="_blank">EUJS – European Union of Jewish Students</a></li>
+          <li><a href="https://www.wujs.org.il" target="_blank">WUJS – World Union of Jewish Students</a></li>
+          <li><a href="https://swissjews.ch" target="_blank">SIG / FSCI</a></li>
         </ul>
       </div>
     </div>
@@ -1048,7 +1033,7 @@
     en: {
       nav_about:'About', nav_act:'Activities', nav_sup:'Support',
       hero_badge:'Founded in 1948 · Zurich, Switzerland',
-      hero_p:'The umbrella organization representing Jewish students and young adults (18–35) across all of Switzerland.',
+      hero_p:'The umbrella organization for Jewish students and young adults (18–35) in Switzerland — building community through social events, travel, and shared experiences.',
       hero_disc:'Discover', hero_sup:'Support us',
       stat0:'Year founded', stat1:'Age range represented', stat2:'European member', stat3:'World member',
       about_tag:'About', about_h:'Who are we?',
@@ -1064,13 +1049,13 @@
       c2p:'Training and supporting future political and community leaders of Swiss Jewish youth.',
       c3h:'Fighting Antisemitism', c3p:'Preventing antisemitism through politics, dialogue, education, and interfaith initiatives.',
       c4h:'Education', c4p:'Promoting Jewish and secular education: shiurim, lectures, language learning, and training.',
-      act_tag:'Activities', act_h:'What we organize', act_sub:'SUJS coordinates a wide range of events and initiatives across Switzerland.',
-      a0p:'Annual networking events connecting students with professionals from economic and political spheres.',
-      a1p:'Organizing Shabbatons in major cities: Basel, Bern, Lausanne, Zurich and others.',
-      a2h:'International Events', a2p:'Participation in EUJS and WUJS events, representing Swiss Jewish youth on the international stage.',
+      act_tag:'Activities', act_h:'What we organize', act_sub:'SUJS brings Swiss Jewish youth together through social events, travel, and community-building.',
+      a0h:'Shabbaton & Social Events', a0p:'We organize Shabbatons and social gatherings across Switzerland, in collaboration with Jewish student unions from neighboring countries.',
+      a1h:'International Travel', a1p:'Cultural trips, summer camps and international exchanges — including EUJS and WUJS events, and many other destinations.',
+      a2h:'Political Empowerment', a2p:'Events and training to engage and empower Swiss Jewish youth in politics, advocacy, and communal leadership.',
       sup_tag:'Support', sup_h:'Support SUJS', sup_sub:'Your support allows us to organize events, represent Jewish students, and fight antisemitism.',
       bank_h:'💳 Bank details', bank_bl:'Bank', bank_nl:'Note / Message', bank_nv:'SUJS Donation', bank_ph:'To be completed',
-      mob_h:'📱 Mobile payment', mob_p:'Scan the QR code to make a quick transfer.', mob_qr:'QR code to be added', mob_soon:'The payment QR code will be added soon.',
+      mob_h:'📷 Payment QR Code', mob_p:'Use this QR code with your Swiss banking app.',
       con_tag:'Contact', con_h:'Contact us', con_sub:'A question, a project, or a partnership proposal? Write to us.',
       con_info:'Contact information', con_al:'Address', con_wl:'Website',
       con_addr:'SUJS c/o SIG/FSCI<br>PO Box 2105<br>CH-8027 Zurich',
@@ -1085,7 +1070,7 @@
     fr: {
       nav_about:'À propos', nav_act:'Activités', nav_sup:'Soutenir',
       hero_badge:'Fondée en 1948 · Zurich, Suisse',
-      hero_p:"L'organisation faîtière représentant les étudiants juifs et jeunes adultes (18–35 ans) à travers toute la Suisse.",
+      hero_p:"L'organisation faîtière pour les étudiants juifs et jeunes adultes (18–35 ans) de Suisse — créer une communauté à travers des événements sociaux, des voyages et des expériences partagées.",
       hero_disc:'Découvrir', hero_sup:'Nous soutenir',
       stat0:'Année de fondation', stat1:"Tranche d'âge représentée", stat2:'Membre européen', stat3:'Membre mondial',
       about_tag:'À propos', about_h:'Qui sommes-nous ?',
@@ -1101,13 +1086,13 @@
       c2p:'Former et accompagner les futurs leaders politiques et communautaires de la jeunesse juive suisse.',
       c3h:"Lutte contre l'antisémitisme", c3p:"Prévenir l'antisémitisme par la politique, le dialogue, l'éducation et les initiatives interreligieuses.",
       c4h:'Éducation', c4p:"Promouvoir l'éducation juive et laïque : shiourim, conférences, apprentissage des langues et formations.",
-      act_tag:'Activités', act_h:'Ce que nous organisons', act_sub:"La SUJS coordonne un large éventail d'événements et d'initiatives à travers la Suisse.",
-      a0p:"Événements de networking annuels mettant en relation étudiants et professionnels des sphères économiques et politiques.",
-      a1p:"Organisation de Shabbatons dans les principales villes : Bâle, Berne, Lausanne, Zurich et autres.",
-      a2h:'Événements internationaux', a2p:"Participation aux événements EUJS et WUJS, représentant la jeunesse juive suisse sur la scène internationale.",
+      act_tag:'Activités', act_h:'Ce que nous organisons', act_sub:'La SUJS rassemble la jeunesse juive suisse à travers des événements sociaux, des voyages et des rencontres communautaires.',
+      a0h:'Shabbaton & Événements sociaux', a0p:"Nous organisons des Shabbatons et des rencontres sociales à travers la Suisse, en collaboration avec les unions d'étudiants juifs des pays voisins.",
+      a1h:'Voyages internationaux', a1p:"Voyages culturels, camps d'été et échanges internationaux — notamment les événements EUJS et WUJS, mais aussi de nombreuses autres destinations.",
+      a2h:'Engagement politique', a2p:"Événements et formations pour engager et responsabiliser la jeunesse juive suisse en politique, en plaidoyer et dans le leadership communautaire.",
       sup_tag:'Soutenir', sup_h:'Soutenez la SUJS', sup_sub:"Votre soutien nous permet d'organiser des événements, de représenter les étudiants juifs et de lutter contre l'antisémitisme.",
       bank_h:'💳 Coordonnées bancaires', bank_bl:'Banque', bank_nl:'Remarque / Message', bank_nv:'Don SUJS', bank_ph:'À compléter',
-      mob_h:'📱 Paiement mobile', mob_p:'Scannez le QR code pour effectuer un virement rapide.', mob_qr:'QR code à ajouter', mob_soon:'Le QR code de paiement sera ajouté prochainement.',
+      mob_h:'📷 QR Code de paiement', mob_p:'Utilisez ce QR code avec votre application bancaire suisse.',
       con_tag:'Contact', con_h:'Nous contacter', con_sub:'Une question, un projet ou une proposition de partenariat ? Écrivez-nous.',
       con_info:'Informations de contact', con_al:'Adresse', con_wl:'Site web',
       con_addr:'SUJS c/o SIG/FSCI<br>Case postale 2105<br>CH-8027 Zurich',
@@ -1122,7 +1107,7 @@
     de: {
       nav_about:'Über uns', nav_act:'Aktivitäten', nav_sup:'Unterstützen',
       hero_badge:'Gegründet 1948 · Zürich, Schweiz',
-      hero_p:'Die Dachorganisation für jüdische Studierende und junge Erwachsene (18–35) in der ganzen Schweiz.',
+      hero_p:'Die Dachorganisation für jüdische Studierende und junge Erwachsene (18–35) in der Schweiz — Gemeinschaft durch soziale Events, Reisen und gemeinsame Erlebnisse.',
       hero_disc:'Entdecken', hero_sup:'Uns unterstützen',
       stat0:'Gründungsjahr', stat1:'Vertretene Altersgruppe', stat2:'Europäisches Mitglied', stat3:'Weltweites Mitglied',
       about_tag:'Über uns', about_h:'Wer sind wir?',
@@ -1138,13 +1123,13 @@
       c2p:'Zukünftige politische und gemeinschaftliche Führungspersönlichkeiten der jüdischen Jugend der Schweiz ausbilden und begleiten.',
       c3h:'Antisemitismusbekämpfung', c3p:'Antisemitismus durch Politik, Dialog, Bildung und interreligiöse Initiativen bekämpfen.',
       c4h:'Bildung', c4p:'Jüdische und säkulare Bildung fördern: Schiurim, Konferenzen, Sprachkurse und Weiterbildungen.',
-      act_tag:'Aktivitäten', act_h:'Was wir organisieren', act_sub:'SUJS koordiniert eine breite Palette von Veranstaltungen und Initiativen in der Schweiz.',
-      a0p:'Jährliche Networking-Events, die Studierende mit Fachleuten aus Wirtschaft und Politik zusammenbringen.',
-      a1p:'Organisation von Schabbatons in grossen Städten: Basel, Bern, Lausanne, Zürich und weiteren.',
-      a2h:'Internationale Veranstaltungen', a2p:'Teilnahme an EUJS- und WUJS-Veranstaltungen und Vertretung der jüdischen Jugend der Schweiz auf internationaler Ebene.',
+      act_tag:'Aktivitäten', act_h:'Was wir organisieren', act_sub:'SUJS bringt jüdische Jugendliche in der Schweiz durch soziale Events, Reisen und Gemeinschaftsaktivitäten zusammen.',
+      a0h:'Schabbaton & Soziale Events', a0p:'Wir organisieren Schabbatons und soziale Treffen in der ganzen Schweiz, in Zusammenarbeit mit jüdischen Studierendenverbänden aus Nachbarländern.',
+      a1h:'Internationale Reisen', a1p:'Kulturreisen, Sommerlager und internationale Austausche – einschliesslich EUJS- und WUJS-Veranstaltungen, aber auch vielen weiteren Zielen.',
+      a2h:'Politisches Empowerment', a2p:'Veranstaltungen und Schulungen zur politischen Teilhabe und Stärkung der jüdischen Jugend der Schweiz.',
       sup_tag:'Unterstützen', sup_h:'Unterstützen Sie die SUJS', sup_sub:'Ihre Unterstützung ermöglicht uns, Veranstaltungen zu organisieren, jüdische Studierende zu vertreten und Antisemitismus zu bekämpfen.',
       bank_h:'💳 Bankverbindung', bank_bl:'Bank', bank_nl:'Mitteilung / Vermerk', bank_nv:'Spende SUJS', bank_ph:'Noch einzutragen',
-      mob_h:'📱 Mobile Zahlung', mob_p:'QR-Code scannen für eine schnelle Überweisung.', mob_qr:'QR-Code wird noch ergänzt', mob_soon:'Der Zahlungs-QR-Code wird in Kürze hinzugefügt.',
+      mob_h:'📷 Zahlungs-QR-Code', mob_p:'Verwenden Sie diesen QR-Code mit Ihrer Schweizer Banking-App.',
       con_tag:'Kontakt', con_h:'Kontaktieren Sie uns', con_sub:'Eine Frage, ein Projekt oder ein Partnerschaftsvorschlag? Schreiben Sie uns.',
       con_info:'Kontaktinformationen', con_al:'Adresse', con_wl:'Website',
       con_addr:'SUJS c/o SIG/FSCI<br>Postfach 2105<br>CH-8027 Zürich',
@@ -1159,7 +1144,7 @@
     it: {
       nav_about:'Chi siamo', nav_act:'Attività', nav_sup:'Sostienici',
       hero_badge:'Fondata nel 1948 · Zurigo, Svizzera',
-      hero_p:"L'organizzazione ombrello che rappresenta gli studenti ebrei e i giovani adulti (18–35) in tutta la Svizzera.",
+      hero_p:"L'organizzazione ombrello per studenti ebrei e giovani adulti (18–35) in Svizzera — costruire comunità attraverso eventi sociali, viaggi ed esperienze condivise.",
       hero_disc:'Scopri', hero_sup:'Sostienici',
       stat0:'Anno di fondazione', stat1:"Fascia d'età rappresentata", stat2:'Membro europeo', stat3:'Membro mondiale',
       about_tag:'Chi siamo', about_h:'Chi siamo?',
@@ -1175,13 +1160,13 @@
       c2p:'Formare e supportare i futuri leader politici e comunitari della gioventù ebraica svizzera.',
       c3h:"Lotta all'antisemitismo", c3p:"Prevenire l'antisemitismo attraverso la politica, il dialogo, l'educazione e le iniziative interreligiose.",
       c4h:'Educazione', c4p:"Promuovere l'educazione ebraica e laica: shiurim, conferenze, apprendimento delle lingue e formazioni.",
-      act_tag:'Attività', act_h:'Cosa organizziamo', act_sub:'SUJS coordina una vasta gamma di eventi e iniziative in tutta la Svizzera.',
-      a0p:'Eventi annuali di networking che mettono in contatto studenti con professionisti dei settori economico e politico.',
-      a1p:'Organizzazione di Shabbaton nelle principali città: Basilea, Berna, Losanna, Zurigo e altre.',
-      a2h:'Eventi internazionali', a2p:'Partecipazione agli eventi EUJS e WUJS, rappresentando la gioventù ebraica svizzera sulla scena internazionale.',
+      act_tag:'Attività', act_h:'Cosa organizziamo', act_sub:'SUJS riunisce i giovani ebrei svizzeri attraverso eventi sociali, viaggi e attività comunitarie.',
+      a0h:'Shabbaton & Eventi sociali', a0p:'Organizziamo Shabbaton e incontri sociali in tutta la Svizzera, in collaborazione con le unioni degli studenti ebrei dei paesi vicini.',
+      a1h:'Viaggi internazionali', a1p:'Viaggi culturali, campi estivi e scambi internazionali — inclusi gli eventi EUJS e WUJS, ma anche molte altre destinazioni.',
+      a2h:'Impegno politico', a2p:'Eventi e formazioni per coinvolgere e responsabilizzare i giovani ebrei svizzeri in politica, advocacy e leadership comunitaria.',
       sup_tag:'Sostienici', sup_h:'Sostieni la SUJS', sup_sub:"Il tuo sostegno ci permette di organizzare eventi, rappresentare gli studenti ebrei e combattere l'antisemitismo.",
       bank_h:'💳 Coordinate bancarie', bank_bl:'Banca', bank_nl:'Causale / Messaggio', bank_nv:'Donazione SUJS', bank_ph:'Da completare',
-      mob_h:'📱 Pagamento mobile', mob_p:'Scansiona il codice QR per effettuare un bonifico rapido.', mob_qr:'Codice QR da aggiungere', mob_soon:'Il codice QR di pagamento sarà aggiunto a breve.',
+      mob_h:'📷 Codice QR di pagamento', mob_p:"Usa questo codice QR con la tua app bancaria svizzera.",
       con_tag:'Contatto', con_h:'Contattaci', con_sub:'Una domanda, un progetto o una proposta di collaborazione? Scrivici.',
       con_info:'Informazioni di contatto', con_al:'Indirizzo', con_wl:'Sito web',
       con_addr:'SUJS c/o SIG/FSCI<br>Casella postale 2105<br>CH-8027 Zurigo',
@@ -1216,8 +1201,6 @@
     document.querySelector('#about .section-title').textContent = t.about_h;
     const ap = document.querySelectorAll('.about-text p');
     [t.ap0,t.ap1,t.ap2].forEach((v,i) => ap[i].textContent = v);
-    const bs = document.querySelectorAll('.badge');
-    [t.b0,t.b1,t.b2,t.b3].forEach((v,i) => bs[i].textContent = v);
     document.querySelector('.about-visual-sub').innerHTML = t.addr;
     const tl = document.querySelectorAll('.timeline-desc');
     [t.tl0,t.tl1,t.tl2].forEach((v,i) => tl[i].textContent = v);
@@ -1234,7 +1217,9 @@
     document.querySelector('#activities .section-title').textContent = t.act_h;
     document.querySelector('#activities .section-subtitle').textContent = t.act_sub;
     const ac = document.querySelectorAll('.activity-card');
+    ac[0].querySelector('.activity-header h3').textContent = t.a0h;
     ac[0].querySelector('.activity-body p').textContent = t.a0p;
+    ac[1].querySelector('.activity-header h3').textContent = t.a1h;
     ac[1].querySelector('.activity-body p').textContent = t.a1p;
     ac[2].querySelector('.activity-header h3').textContent = t.a2h;
     ac[2].querySelector('.activity-body p').textContent = t.a2p;
@@ -1247,12 +1232,9 @@
     const bl = sc[0].querySelectorAll('.bank-label');
     bl[3].textContent = t.bank_bl; bl[4].textContent = t.bank_nl;
     const bv = sc[0].querySelectorAll('.bank-value');
-    [1,2,3].forEach(i => bv[i].textContent = t.bank_ph); bv[4].textContent = t.bank_nv;
+    bv[4].textContent = t.bank_nv;
     sc[1].querySelector('h3').textContent = t.mob_h;
-    sc[1].querySelectorAll('p')[0].textContent = t.mob_p;
-    const qr = sc[1].querySelector('.qr-placeholder');
-    for (const n of qr.childNodes) { if (n.nodeType===3 && n.textContent.trim()) { n.textContent = '\n          '+t.mob_qr+'\n        '; break; } }
-    sc[1].querySelectorAll('p')[1].textContent = t.mob_soon;
+    sc[1].querySelector('p').textContent = t.mob_p;
 
     document.querySelector('#contact .section-tag').textContent = t.con_tag;
     document.querySelector('#contact .section-title').textContent = t.con_h;
