@@ -711,6 +711,11 @@
 
       .footer-top { flex-direction: column; }
     }
+
+    .lang-switcher { display: flex; gap: 0.25rem; align-items: center; }
+    .lang-btn { background: none; border: 1px solid var(--border); border-radius: 4px; padding: 0.2rem 0.5rem; font-size: 0.75rem; font-weight: 600; color: var(--gray); cursor: pointer; font-family: 'Inter', sans-serif; transition: all 0.2s; }
+    .lang-btn:hover { color: var(--red); border-color: var(--red); }
+    .lang-btn.active { background: var(--red); color: var(--white); border-color: var(--red); }
   </style>
 </head>
 <body>
@@ -728,6 +733,10 @@
     <li><a href="#support">Support</a></li>
     <li><a href="#contact" class="nav-cta">Contact</a></li>
   </ul>
+  <div class="lang-switcher">
+    <button class="lang-btn" data-lang="en">EN</button>
+    <button class="lang-btn" data-lang="fr">FR</button>
+  </div>
   <button class="burger" id="burger" aria-label="Menu">
     <span></span><span></span><span></span>
   </button>
@@ -1033,6 +1042,172 @@
 </footer>
 
 <script>
+  const T = {
+    en: {
+      nav_about:'About', nav_act:'Activities', nav_sup:'Support',
+      hero_badge:'Founded in 1948 · Zurich, Switzerland',
+      hero_p:'The umbrella organization representing Jewish students and young adults (18–35) across all of Switzerland.',
+      hero_disc:'Discover', hero_sup:'Support us',
+      stat0:'Year founded', stat1:'Age range represented', stat2:'European member', stat3:'World member',
+      about_tag:'About', about_h:'Who are we?',
+      ap0:'The Swiss Union of Jewish Students (SUJS) is the umbrella organization representing Jewish students and young adults aged 18 to 35 across all of Switzerland.',
+      ap1:'Founded in 1948 and based in Zurich, SUJS is a member of the European Union of Jewish Students (EUJS) and the World Union of Jewish Students (WUJS), connecting us to an international network of Jewish students.',
+      ap2:'We create spaces for encounter, dialogue, and engagement for Swiss Jewish youth, both locally and internationally.',
+      b0:'EUJS Member', b1:'WUJS Member', b2:'Based in Zurich', b3:'All of Switzerland',
+      addr:'SUJS c/o SIG/FSCI<br>PO Box 2105<br>CH-8027 Zurich',
+      tl0:'Foundation of SUJS', tl1:'Member of the European Union of Jewish Students', tl2:'Member of the World Union of Jewish Students',
+      mis_h:'What we stand for', mis_sub:'Five areas of action guiding our daily commitment.',
+      c0h:'Connections & Community', c0p:'Building connections between Jewish students and fostering community engagement across all of Switzerland.',
+      c1h:'Representation', c1p:'Representing Jewish students at universities and at the federal level.',
+      c2p:'Training and supporting future political and community leaders of Swiss Jewish youth.',
+      c3h:'Fighting Antisemitism', c3p:'Preventing antisemitism through politics, dialogue, education, and interfaith initiatives.',
+      c4h:'Education', c4p:'Promoting Jewish and secular education: shiurim, lectures, language learning, and training.',
+      act_tag:'Activities', act_h:'What we organize', act_sub:'SUJS coordinates a wide range of events and initiatives across Switzerland.',
+      a0p:'Annual networking events connecting students with professionals from economic and political spheres.',
+      a1p:'Organizing Shabbatons in major cities: Basel, Bern, Lausanne, Zurich and others.',
+      a2h:'International Events', a2p:'Participation in EUJS and WUJS events, representing Swiss Jewish youth on the international stage.',
+      sup_tag:'Support', sup_h:'Support SUJS', sup_sub:'Your support allows us to organize events, represent Jewish students, and fight antisemitism.',
+      bank_h:'💳 Bank details', bank_bl:'Bank', bank_nl:'Note / Message', bank_nv:'SUJS Donation', bank_ph:'To be completed',
+      mob_h:'📱 Mobile payment', mob_p:'Scan the QR code to make a quick transfer.', mob_qr:'QR code to be added', mob_soon:'The payment QR code will be added soon.',
+      con_tag:'Contact', con_h:'Contact us', con_sub:'A question, a project, or a partnership proposal? Write to us.',
+      con_info:'Contact information', con_al:'Address', con_wl:'Website',
+      con_addr:'SUJS c/o SIG/FSCI<br>PO Box 2105<br>CH-8027 Zurich',
+      lf:'First name', ll:'Last name', le_ph:'sophie@example.ch',
+      ls:'Subject', ls_ph:'Membership, event, partnership...',
+      lm:'Message', lm_ph:'Your message...',
+      submit:'Send message', fnote:'Your message will be sent to contact@sujs.ch',
+      foot_p:'The umbrella organization for Jewish students and young adults in Switzerland.',
+      foot_copy:'© Swiss Union of Jewish Students (SUJS) · Founded in 1948 · <a href="mailto:contact@sujs.ch">contact@sujs.ch</a>',
+      def_subj:'Contact via sujs.ch', bf:'First name', bl:'Last name'
+    },
+    fr: {
+      nav_about:'À propos', nav_act:'Activités', nav_sup:'Soutenir',
+      hero_badge:'Fondée en 1948 · Zurich, Suisse',
+      hero_p:"L'organisation faîtière représentant les étudiants juifs et jeunes adultes (18–35 ans) à travers toute la Suisse.",
+      hero_disc:'Découvrir', hero_sup:'Nous soutenir',
+      stat0:'Année de fondation', stat1:"Tranche d'âge représentée", stat2:'Membre européen', stat3:'Membre mondial',
+      about_tag:'À propos', about_h:'Qui sommes-nous ?',
+      ap0:"La Swiss Union of Jewish Students (SUJS) est l'organisation faîtière représentant les étudiants juifs et jeunes adultes de 18 à 35 ans à travers toute la Suisse.",
+      ap1:"Fondée en 1948 et basée à Zurich, SUJS est membre de l'European Union of Jewish Students (EUJS) et de la World Union of Jewish Students (WUJS), nous connectant à un réseau international d'étudiants juifs.",
+      ap2:"Nous créons des espaces de rencontre, de dialogue et d'engagement pour la jeunesse juive suisse, tant au niveau local qu'international.",
+      b0:'Membre EUJS', b1:'Membre WUJS', b2:'Basée à Zurich', b3:'Toute la Suisse',
+      addr:'SUJS c/o SIG/FSCI<br>Case postale 2105<br>CH-8027 Zurich',
+      tl0:'Fondation de la SUJS', tl1:"Adhésion à l'Union européenne des étudiants juifs", tl2:"Adhésion à l'Union mondiale des étudiants juifs",
+      mis_h:'Ce pour quoi nous nous battons', mis_sub:"Cinq axes d'action qui guident notre engagement au quotidien.",
+      c0h:'Liens & Communauté', c0p:"Créer des connections entre étudiants juifs et favoriser l'engagement communautaire à travers toute la Suisse.",
+      c1h:'Représentation', c1p:"Représenter les étudiants juifs auprès des universités et au niveau fédéral.",
+      c2p:'Former et accompagner les futurs leaders politiques et communautaires de la jeunesse juive suisse.',
+      c3h:"Lutte contre l'antisémitisme", c3p:"Prévenir l'antisémitisme par la politique, le dialogue, l'éducation et les initiatives interreligieuses.",
+      c4h:'Éducation', c4p:"Promouvoir l'éducation juive et laïque : shiourim, conférences, apprentissage des langues et formations.",
+      act_tag:'Activités', act_h:'Ce que nous organisons', act_sub:"La SUJS coordonne un large éventail d'événements et d'initiatives à travers la Suisse.",
+      a0p:"Événements de networking annuels mettant en relation étudiants et professionnels des sphères économiques et politiques.",
+      a1p:"Organisation de Shabbatons dans les principales villes : Bâle, Berne, Lausanne, Zurich et autres.",
+      a2h:'Événements internationaux', a2p:"Participation aux événements EUJS et WUJS, représentant la jeunesse juive suisse sur la scène internationale.",
+      sup_tag:'Soutenir', sup_h:'Soutenez la SUJS', sup_sub:"Votre soutien nous permet d'organiser des événements, de représenter les étudiants juifs et de lutter contre l'antisémitisme.",
+      bank_h:'💳 Coordonnées bancaires', bank_bl:'Banque', bank_nl:'Remarque / Message', bank_nv:'Don SUJS', bank_ph:'À compléter',
+      mob_h:'📱 Paiement mobile', mob_p:'Scannez le QR code pour effectuer un virement rapide.', mob_qr:'QR code à ajouter', mob_soon:'Le QR code de paiement sera ajouté prochainement.',
+      con_tag:'Contact', con_h:'Nous contacter', con_sub:'Une question, un projet ou une proposition de partenariat ? Écrivez-nous.',
+      con_info:'Informations de contact', con_al:'Adresse', con_wl:'Site web',
+      con_addr:'SUJS c/o SIG/FSCI<br>Case postale 2105<br>CH-8027 Zurich',
+      lf:'Prénom', ll:'Nom', le_ph:'sophie@exemple.ch',
+      ls:'Sujet', ls_ph:'Adhésion, événement, partenariat...',
+      lm:'Message', lm_ph:'Votre message...',
+      submit:'Envoyer le message', fnote:'Votre message sera envoyé à contact@sujs.ch',
+      foot_p:"L'organisation faîtière des étudiants juifs et jeunes adultes de Suisse.",
+      foot_copy:'© Swiss Union of Jewish Students (SUJS) · Fondée en 1948 · <a href="mailto:contact@sujs.ch">contact@sujs.ch</a>',
+      def_subj:'Contact via sujs.ch', bf:'Prénom', bl:'Nom'
+    }
+  };
+
+  let lang = localStorage.getItem('sujs-lang') || 'en';
+
+  function applyLang(l) {
+    const t = T[l]; lang = l;
+    document.documentElement.lang = l;
+
+    const na = document.querySelectorAll('.nav-links a');
+    na[0].textContent = t.nav_about; na[2].textContent = t.nav_act; na[3].textContent = t.nav_sup;
+
+    document.querySelector('.hero-badge').textContent = t.hero_badge;
+    document.querySelector('.hero p').textContent = t.hero_p;
+    document.querySelector('.hero-buttons .btn-primary').textContent = t.hero_disc;
+    document.querySelector('.hero-buttons .btn-outline').textContent = t.hero_sup;
+
+    const sl = document.querySelectorAll('.stat-label');
+    [t.stat0,t.stat1,t.stat2,t.stat3].forEach((v,i) => sl[i].textContent = v);
+
+    document.querySelector('#about .section-tag').textContent = t.about_tag;
+    document.querySelector('#about .section-title').textContent = t.about_h;
+    const ap = document.querySelectorAll('.about-text p');
+    [t.ap0,t.ap1,t.ap2].forEach((v,i) => ap[i].textContent = v);
+    const bs = document.querySelectorAll('.badge');
+    [t.b0,t.b1,t.b2,t.b3].forEach((v,i) => bs[i].textContent = v);
+    document.querySelector('.about-visual-sub').innerHTML = t.addr;
+    const tl = document.querySelectorAll('.timeline-desc');
+    [t.tl0,t.tl1,t.tl2].forEach((v,i) => tl[i].textContent = v);
+
+    document.querySelector('#mission .section-title').textContent = t.mis_h;
+    document.querySelector('#mission .section-subtitle').textContent = t.mis_sub;
+    const cs = document.querySelectorAll('.card');
+    [[t.c0h,t.c0p],[t.c1h,t.c1p],[null,t.c2p],[t.c3h,t.c3p],[t.c4h,t.c4p]].forEach(([h,p],i) => {
+      if (h) cs[i].querySelector('h3').textContent = h;
+      cs[i].querySelector('p').textContent = p;
+    });
+
+    document.querySelector('#activities .section-tag').textContent = t.act_tag;
+    document.querySelector('#activities .section-title').textContent = t.act_h;
+    document.querySelector('#activities .section-subtitle').textContent = t.act_sub;
+    const ac = document.querySelectorAll('.activity-card');
+    ac[0].querySelector('.activity-body p').textContent = t.a0p;
+    ac[1].querySelector('.activity-body p').textContent = t.a1p;
+    ac[2].querySelector('.activity-header h3').textContent = t.a2h;
+    ac[2].querySelector('.activity-body p').textContent = t.a2p;
+
+    document.querySelector('#support .section-tag').textContent = t.sup_tag;
+    document.querySelector('#support .section-title').textContent = t.sup_h;
+    document.querySelector('#support .section-subtitle').textContent = t.sup_sub;
+    const sc = document.querySelectorAll('.support-card');
+    sc[0].querySelector('h3').textContent = t.bank_h;
+    const bl = sc[0].querySelectorAll('.bank-label');
+    bl[3].textContent = t.bank_bl; bl[4].textContent = t.bank_nl;
+    const bv = sc[0].querySelectorAll('.bank-value');
+    [1,2,3].forEach(i => bv[i].textContent = t.bank_ph); bv[4].textContent = t.bank_nv;
+    sc[1].querySelector('h3').textContent = t.mob_h;
+    sc[1].querySelectorAll('p')[0].textContent = t.mob_p;
+    const qr = sc[1].querySelector('.qr-placeholder');
+    for (const n of qr.childNodes) { if (n.nodeType===3 && n.textContent.trim()) { n.textContent = '\n          '+t.mob_qr+'\n        '; break; } }
+    sc[1].querySelectorAll('p')[1].textContent = t.mob_soon;
+
+    document.querySelector('#contact .section-tag').textContent = t.con_tag;
+    document.querySelector('#contact .section-title').textContent = t.con_h;
+    document.querySelector('#contact .section-subtitle').textContent = t.con_sub;
+    document.querySelector('.contact-info h3').textContent = t.con_info;
+    const cd = document.querySelectorAll('.contact-detail');
+    cd[1].querySelector('strong').textContent = t.con_al;
+    cd[1].querySelector('span').innerHTML = t.con_addr;
+    cd[2].querySelector('strong').textContent = t.con_wl;
+    document.querySelector('label[for="fname"]').textContent = t.lf;
+    document.querySelector('label[for="lname"]').textContent = t.ll;
+    document.querySelector('#email').placeholder = t.le_ph;
+    document.querySelector('label[for="subject"]').textContent = t.ls;
+    document.querySelector('#subject').placeholder = t.ls_ph;
+    document.querySelector('label[for="message"]').textContent = t.lm;
+    document.querySelector('#message').placeholder = t.lm_ph;
+    document.querySelector('.btn-red').textContent = t.submit;
+    document.querySelector('.form-note').textContent = t.fnote;
+
+    document.querySelector('.footer-brand p').textContent = t.foot_p;
+    document.querySelector('.footer-bottom p').innerHTML = t.foot_copy;
+    const fn = document.querySelectorAll('.footer-links')[0].querySelectorAll('a');
+    fn[0].textContent = t.nav_about; fn[2].textContent = t.nav_act; fn[3].textContent = t.nav_sup;
+
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === l));
+    localStorage.setItem('sujs-lang', l);
+  }
+
+  document.querySelectorAll('.lang-btn').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.lang)));
+  applyLang(lang);
+
   // Burger menu
   const burger = document.getElementById('burger');
   const navLinks = document.getElementById('nav-links');
@@ -1042,12 +1217,13 @@
   // Contact form → mailto
   document.getElementById('contact-form').addEventListener('submit', function(e) {
     e.preventDefault();
+    const t = T[lang];
     const fname = document.getElementById('fname').value;
     const lname = document.getElementById('lname').value;
     const email = document.getElementById('email').value;
-    const subject = document.getElementById('subject').value || 'Contact via sujs.ch';
+    const subject = document.getElementById('subject').value || t.def_subj;
     const message = document.getElementById('message').value;
-    const body = `First name: ${fname}\nLast name: ${lname}\nEmail: ${email}\n\n${message}`;
+    const body = `${t.bf}: ${fname}\n${t.bl}: ${lname}\nEmail: ${email}\n\n${message}`;
     window.location.href = `mailto:contact@sujs.ch?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   });
 
