@@ -721,7 +721,9 @@
     .union-card { background: var(--white); border: 1px solid var(--border); border-radius: 10px; padding: 0.9rem 1.4rem; text-align: center; min-width: 130px; transition: box-shadow 0.2s; }
     .union-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
     .union-city { font-weight: 700; font-size: 0.95rem; color: var(--dark); }
-    .union-abbr { font-size: 0.78rem; color: var(--red); font-weight: 600; margin-top: 0.2rem; letter-spacing: 0.03em; }
+    .union-cta { border-style: dashed; border-color: var(--red); }
+    .union-cta a { font-size: 0.82rem; color: var(--red); font-weight: 600; text-decoration: none; line-height: 1.4; display: block; }
+    .union-cta a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
@@ -826,11 +828,12 @@
       <p class="section-subtitle">SUJS brings together Jewish student unions from across Switzerland.</p>
     </div>
     <div class="unions-grid">
-      <div class="union-card"><div class="union-city">Zurich</div><div class="union-abbr">JSUZ</div></div>
-      <div class="union-card"><div class="union-city">Genève</div><div class="union-abbr">AEJG</div></div>
-      <div class="union-card"><div class="union-city">Basel</div><div class="union-abbr">JSB</div></div>
-      <div class="union-card"><div class="union-city">Lausanne</div><div class="union-abbr">AEJL</div></div>
-      <div class="union-card"><div class="union-city">Bern</div><div class="union-abbr">JSU Bern</div></div>
+      <div class="union-card"><div class="union-city">Zurich</div></div>
+      <div class="union-card"><div class="union-city">Genève</div></div>
+      <div class="union-card"><div class="union-city">Basel</div></div>
+      <div class="union-card"><div class="union-city">Lausanne</div></div>
+      <div class="union-card"><div class="union-city">Bern</div></div>
+      <div class="union-card union-cta"><a href="#contact">No union in your city yet? Contact us to create one!</a></div>
     </div>
   </div>
 </section>
@@ -1072,6 +1075,7 @@
       a1h:'International Events', a1p:'International events in collaboration with Jewish student unions from other countries — offering Swiss Jewish youth the chance to join EUJS, WUJS, and many other international events.',
       a2h:'Political Empowerment', a2p:'Events and training to engage and empower Swiss Jewish youth in politics, advocacy, and communal leadership.',
       un_tag:'Network', un_h:'Member Unions', un_sub:'SUJS brings together Jewish student unions from across Switzerland.',
+      un_cta:'No union in your city yet? Contact us to create one!',
       sup_tag:'Support', sup_h:'Support SUJS', sup_sub:'Your support allows us to organize events, represent Jewish students, and fight antisemitism.',
       bank_h:'💳 Bank details', bank_bl:'Bank', bank_ph:'To be completed',
       mob_h:'📷 Payment QR Code', mob_p:'Use this QR code with your Swiss banking app.',
@@ -1110,6 +1114,7 @@
       a1h:'Événements internationaux', a1p:"Des événements internationaux en collaboration avec les unions d'étudiants juifs d'autres pays — offrant à la jeunesse juive suisse la possibilité de participer aux événements EUJS, WUJS et bien d'autres événements internationaux.",
       a2h:'Engagement politique', a2p:"Événements et formations pour engager et responsabiliser la jeunesse juive suisse en politique, en plaidoyer et dans le leadership communautaire.",
       un_tag:'Réseau', un_h:'Unions membres', un_sub:"La SUJS regroupe les unions d'étudiants juifs de toute la Suisse.",
+      un_cta:"Pas encore d'union dans ta ville ? Contacte-nous pour la créer !",
       sup_tag:'Soutenir', sup_h:'Soutenez la SUJS', sup_sub:"Votre soutien nous permet d'organiser des événements, de représenter les étudiants juifs et de lutter contre l'antisémitisme.",
       bank_h:'💳 Coordonnées bancaires', bank_bl:'Banque', bank_ph:'À compléter',
       mob_h:'📷 QR Code de paiement', mob_p:'Utilisez ce QR code avec votre application bancaire suisse.',
@@ -1148,6 +1153,7 @@
       a1h:'Internationale Veranstaltungen', a1p:'Internationale Veranstaltungen in Zusammenarbeit mit jüdischen Studierendenverbänden aus anderen Ländern — mit der Möglichkeit für die jüdische Jugend der Schweiz, an EUJS-, WUJS- und vielen anderen internationalen Veranstaltungen teilzunehmen.',
       a2h:'Politisches Empowerment', a2p:'Veranstaltungen und Schulungen zur politischen Teilhabe und Stärkung der jüdischen Jugend der Schweiz.',
       un_tag:'Netzwerk', un_h:'Mitgliedsverbände', un_sub:'SUJS vereint die jüdischen Studierendenverbände aus der ganzen Schweiz.',
+      un_cta:'Noch kein Verband in deiner Stadt? Kontaktiere uns, um einen zu gründen!',
       sup_tag:'Unterstützen', sup_h:'Unterstützen Sie die SUJS', sup_sub:'Ihre Unterstützung ermöglicht uns, Veranstaltungen zu organisieren, jüdische Studierende zu vertreten und Antisemitismus zu bekämpfen.',
       bank_h:'💳 Bankverbindung', bank_bl:'Bank', bank_ph:'Noch einzutragen',
       mob_h:'📷 Zahlungs-QR-Code', mob_p:'Verwenden Sie diesen QR-Code mit Ihrer Schweizer Banking-App.',
@@ -1186,6 +1192,7 @@
       a1h:'Eventi internazionali', a1p:'Eventi internazionali in collaborazione con le unioni degli studenti ebrei di altri paesi — offrendo alla gioventù ebraica svizzera la possibilità di partecipare agli eventi EUJS, WUJS e molti altri eventi internazionali.',
       a2h:'Impegno politico', a2p:'Eventi e formazioni per coinvolgere e responsabilizzare i giovani ebrei svizzeri in politica, advocacy e leadership comunitaria.',
       un_tag:'Rete', un_h:'Unioni membri', un_sub:'SUJS riunisce le unioni degli studenti ebrei di tutta la Svizzera.',
+      un_cta:'Nessuna unione nella tua città ancora? Contattaci per crearne una!',
       sup_tag:'Sostienici', sup_h:'Sostieni la SUJS', sup_sub:"Il tuo sostegno ci permette di organizzare eventi, rappresentare gli studenti ebrei e combattere l'antisemitismo.",
       bank_h:'💳 Coordinate bancarie', bank_bl:'Banca', bank_ph:'Da completare',
       mob_h:'📷 Codice QR di pagamento', mob_p:"Usa questo codice QR con la tua app bancaria svizzera.",
@@ -1249,6 +1256,7 @@
     document.querySelector('#unions .section-tag').textContent = t.un_tag;
     document.querySelector('#unions .section-title').textContent = t.un_h;
     document.querySelector('#unions .section-subtitle').textContent = t.un_sub;
+    document.querySelector('.union-cta a').textContent = t.un_cta;
 
     document.querySelector('#support .section-tag').textContent = t.sup_tag;
     document.querySelector('#support .section-title').textContent = t.sup_h;
